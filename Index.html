@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You Habiba ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f7c6d0, #fbe9ec);
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+    .login {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    input {
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        width: 220px;
+        margin-top: 10px;
+        font-size: 16px;
+        outline: none;
+        text-align: center;
+    }
+    button {
+        padding: 12px 25px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 25px;
+        background: #e91e63;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #b0003a;
+        transform: scale(1.05);
+    }
+    .hint-btn {
+        background: #607d8b;
+        font-size: 14px;
+        margin-top: 20px;
+    }
+    .container {
+        display: none;
+        max-width: 800px;
+        margin: auto;
+        padding: 30px;
+    }
+    .section {
+        background: rgba(255,255,255,0.9);
+        padding: 25px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+        color: #b0003a;
+        text-align: center;
+    }
+
+    .memory-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+    .memory-item {
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        height: 350px;
+    }
+    .memory-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    .memory-item:hover img {
+        transform: scale(1.1);
+    }
+
+    .heart {
+        position: fixed;
+        top: -20px;
+        color: #e91e63;
+        font-size: 20px;
+        z-index: 1000;
+        animation: fall linear forwards;
+    }
+    @keyframes fall {
+        to { transform: translateY(110vh); }
+    }
+
+    /* شكل الأسئلة داخل الصفحة */
+    #puzzle {
+        display: none;
+        text-align: center;
+        margin-top: 20px;
+        background: rgba(255,255,255,0.9);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    #puzzle input {
+        width: 60px;
+        margin-left: 10px;
+        text-align: center;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="login" id="login">
+    <h1>Welcome Habiba ❤️</h1>
+    <p>الصفحة دي معمولة مخصوص ليكي</p>
+    <input type="password" id="password" placeholder="اكتبي الباسورد">
+    <button onclick="checkPassword()">دخول</button>
+    <button class="hint-btn" onclick="startGame()">مش عارفة الباسورد؟ حلي اللغز 🧩</button>
+
+    <!-- أسئلة اللغز جوه الصفحة -->
+    <div id="puzzle">
+        <p>1️⃣ محمد رمضان نمبر ايه؟ <input id="a1" type="text"></p>
+        <p>2️⃣ لو عندنا ٤ تفاحات واحنا ٤، كل واحد ياخد كام؟ <input id="a2" type="text"></p>
+        <p>3️⃣ 12 + 41 + 78 + 20 - 54 - 96 = كام؟ <input id="a3" type="text"></p>
+        <p>4️⃣ 7 × 2 = كام؟ <input id="a4" type="text"></p>
+        <button onclick="checkPuzzle()">تحقق</button>
+    </div>
+</div>
+
+<div class="container" id="content">
+
+    <div class="section">
+        <h2>💌 رسالة ليكي</h2>
+        <p style="text-align: center; font-size: 1.1em;">
+            يا حبيبة، الصفحة دي فيها شوية ذكريات وكلام من قلبي، عشان لما تحسي إنك محتاجة تفتكري قد إيه إنتي غالية عندي تلاقيها موجودة دايماً بحبك وبموت فيكي وعلى طول في ضهرك ومعاكي لو كل العالم ضدك خليكي عارفه وواثقه اني معاكي بكل قلبي بجد❤️
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>📸 ذكرياتنا</h2>
+        <div class="memory-gallery">
+            <div class="memory-item"><img src="https://i.ibb.co/r2DFQV06/image.png"></div>
+            <div class="memory-item"><img src="https://i.ibb.co/8Fkhf6d/image.png"></div>
+            <div class="memory-item"><img src="https://i.ibb.co/8DhdZRqG/image.png"></div>
+            <div class="memory-item"><img src="https://i.ibb.co/k2MbKzV1/image.png"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>💖 ليه بحبك؟</h2>
+        <ul>
+            <li>عشان ضحكتك وعلشان انت مميزه وجميلة ومهمة اوي بالنسبالي من اول يوم شوفتك فيه ياحبيبه وانت مميزه وجميلة بالنسبالي انت البنت الوحيده اللي نورت قدامي وسط الناس كلها من اول يوم كلمتك انت لحد دلوقتي فاكره اني كنت برخم عليكي ومش طايقك لا انا كنت بحاول اعمل اي حاجة عشان اتكلم معاكي وبس وعلى طول بحس اني مبسوط لما بكلمك لما بشوفك لما بفكر فيكي حتى بجد انت بالنسبالي كل حاجة واهم حاجة</li>
+            <li>على طول انت على بالي على طول بفكر اسعدك ازاي ابسطك ازاي انت مختلفه مميزه جميلة حبيت فيكي انك طيبة وقلبك ابيض ومافيش احن منك عصبيتك حتى بتبين قد ايه انت حد جميل وطيب فعلا من جوا فعلا بحبك اوي بزياده بحبك اكتر مابحب اي حد في حياتي</li>
+            <li>على طول بحس اني مبسوط وانا معاكي مش فارقلي اي حد طول ما انا معاكي انت كفايه بالنسبالي وبزياده كمان مافيش حد اهم منك حقيقي في حياتي ولا شغل ولا صحاب ولا حتى انا انت فعلا جيتي بقيتي رقم واحد وهتفضلي رقم واحد بالنسبالي واهم واحبى شخصية في حياتي وعلى طول هتبقي في اهم قراراتي واهم اولاوياتي اني ابسطك انت وبس بحبك بجد</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🌙 وقت الزعل</h2>
+        <p>
+            لو زعلانة، افتحي الصفحة دي وافتكري إنك مش لوحدك انا معاكي وبحبك وعمري ماهحب حد قد ماحبيتك انت دلوقتي خطيبتي وشوية وهتبقي مراتي وكل حاجة ليا فالحياه بجد انت مميزه وقوية وطيبة واحن واحلى بنت شوفتها في حياتي عايزك كل ماتزعلي تفتكري اني جنبك ومعاكي وعمري ماهسيبك لوحدك يوم وعلى طول واقف في ضهرك وعمر ما اي حاجة تحصل مابينا تستاهل نزعل من بعض او نكره بعض كل الحاجات دي مجرد اننا لسه بنفهم بعض والحاجة الوحيده اللي عايزك تعرفيها اني بحبك ومافيش سبب فالعالم كله يخليني ابطل احبك بجد عشان انت بالنسبالي مميزه وكل حاجة فيكي مميزه مهما كنا متخانقين وزعلانين من بعض اعرفي اني فعلا بحبك وفعلا بموت فيكي ومش هقدر اسيبك مهما يحصل عشان دا مش اوبشن اصلا بجد الصفحة دي بقالي فوق ال ٦ ساعات بعملها وبتعلم برمجة وموضوع متعب فشخ بس انت تستاهلي اكتر من كدا بكتير اوي والله انت تساهلي العالم كله ومش هيبقى كفايه ليكي والله ولو وصلتي لهنا فا انت اذكى واحلى بنوته انك عرفتي الباسورد بموت فيكي يا احلى واغلى بنت في حياتي حبيبتي وبنتي وصاحبتي واختي ومراتي وحياتي كلها .
+        </p>
+    </div>
+
+</div>
+
+<script>
+const correctPassword = "1412";
+
+function checkPassword() {
+    const passInput = document.getElementById("password").value;
+    if (passInput === correctPassword) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+        createHearts();
+    } else {
+        alert("لسه 🙂 جربي اللغز");
+    }
+}
+
+// تعديل اللغز ليشتغل على الموبايل
+function startGame() {
+    document.getElementById("puzzle").style.display = "block";
+}
+
+function checkPuzzle() {
+    const q1 = document.getElementById("a1").value.trim();
+    const q2 = document.getElementById("a2").value.trim();
+    const q3 = document.getElementById("a3").value.trim();
+    const q4 = document.getElementById("a4").value.trim();
+
+    if(q1=="1" && q2=="1" && q3=="1" && q4=="14") {
+        alert("شطورة ❤️\nالباسورد هو: 1412");
+        document.getElementById("puzzle").style.display = "none"; // نخفي اللغز
+        document.getElementById("password").value = "1412"; // نحط الباسورد في خانة الدخول
+    } else {
+        alert("إجابة غلط 😅 جربي تاني");
+    }
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
